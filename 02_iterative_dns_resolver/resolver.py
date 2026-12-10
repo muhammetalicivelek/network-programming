@@ -20,7 +20,7 @@ import dns.exception
 # Sabit Kök (Root) DNS Sunucusu IP Adresi (A.ROOT-SERVERS.NET)
 ROOT_SERVER_IP = "198.41.0.4"
 
-# Bonus (+10 Puan): Bellek Önbelleği (Cache)
+
 # Format: { "mail.google.com": {"ip": "142.250.187.14", "expire_time": 1731450000.0} }
 cache = {}
 

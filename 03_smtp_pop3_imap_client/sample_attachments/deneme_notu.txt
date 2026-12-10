@@ -1,0 +1,3 @@
+Bilgisayar Ağ Programlama - Proje 3 (SMTP + POP3 + IMAP)
+Bu dosya SMTP üzerinden MIME (Base64) eki olarak gönderilmek için hazırlanmış örnek TXT dosyasıdır.
+Türkçe karakter testi: ç ğ ı ö ş ü Ç Ğ İ Ö Ş Ü

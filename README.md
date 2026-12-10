@@ -1,6 +1,6 @@
-# Ağ Programlama Projeleri (TCP Çok Oyunculu Oyun & İteratif DNS Çözümleyici)
+# Ağ Programlama Projeleri
 
-Bilgisayar ağları ve soket programlama kapsamında Python ile geliştirilmiş iki istemci-sunucu ve protokol uygulaması.
+Bilgisayar ağları ve soket programlama kapsamında Python ile geliştirilmiş istemci-sunucu ve uygulama katmanı protokol projeleri.
 
 ## Projeler
 
@@ -23,4 +23,14 @@ python3 client.py   # İstemci
 cd 02_iterative_dns_resolver
 pip install dnspython
 python3 resolver.py
+```
+
+### 3. [`03_smtp_pop3_imap_client/`](./03_smtp_pop3_imap_client) — E-Posta İstemcisi (SMTP + POP3 + SQLite + IMAP)
+- **SMTP (`Port 587 / STARTTLS`):** Alıcı listesine metin içeriği ve farklı türlerde dosya ekleri (`PDF`, `PNG`, `TXT`) gönderimi (`MIME` + `Base64`)
+- **POP3 (`Port 995 / SSL`) + SQLite (`inbox.db`):** Gelen iletilerin tam gövde ve ek bilgileriyle çekilerek ilişkisel `emails` ve `attachments` SQLite tablolarında yerel olarak saklanması
+- **IMAP (`Port 993 / SSL`):** `RFC822.HEADER` ile gövde içeriğini tekrar indirmeden sunucudaki toplam ileti sayısı ve üstveri (metadata: konu, gönderen, tarih) sorgulaması
+
+```bash
+cd 03_smtp_pop3_imap_client
+python3 email_client.py
 ```
