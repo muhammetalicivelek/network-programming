@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastermind (Sayı Tahmin) — Çok Oyunculu WebSocket Oyunu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <h1>MASTERMIND — SAYI TAHMİN OYUNU</h1>
+      <p class="subtitle">Çok Oyunculu HTTP &amp; WebSocket Ağ Uygulaması (Bulls &amp; Cows)</p>
+      <div id="conn-badge" class="badge badge-offline">Bağlı Değil</div>
+    </header>
+
+    <!-- 1. EKRAN: GİRİŞ -->
+    <section id="screen-login" class="card">
+      <h2>Oyuna Giriş</h2>
+      <p class="muted">Rakamları birbirinden farklı, 0 ile başlamayan 4 basamaklı gizli sayıyı en az tahminde bul!</p>
+      <form id="login-form" class="form-row">
+        <input
+          type="text"
+          id="username-input"
+          placeholder="Kullanıcı Adınızı Girin (Örn: Muhammet)"
+          maxlength="20"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn btn-primary">Lobiye Katıl</button>
+      </form>
+      <p id="login-error" class="error-text hidden"></p>
+    </section>
+
+    <!-- 2. EKRAN: OYUN LOBİSİ -->
+    <section id="screen-lobby" class="card hidden">
+      <div class="lobby-header">
+        <h2>Oyun Lobisi</h2>
+        <span id="player-count-badge" class="tag">0 Oyuncu</span>
+      </div>
+      <ul id="lobby-player-list" class="player-list"></ul>
+
+      <div id="lobby-host-controls" class="action-bar hidden">
+        <button id="btn-start-game" class="btn btn-success">Oyunu Başlat</button>
+        <button id="btn-leave-lobby" class="btn btn-outline">Çıkış</button>
+      </div>
+
+      <div id="lobby-guest-wait" class="wait-box hidden">
+        <p id="lobby-wait-text">Oda yöneticisinin oyunu başlatması bekleniyor...</p>
+        <button id="btn-leave-guest" class="btn btn-outline">Çıkış</button>
+      </div>
+    </section>
+
+    <!-- 3. EKRAN: CANLI OYUN EKRANI (ÇİFT SÜTUN) -->
+    <section id="screen-game" class="card hidden">
+      <div class="game-topbar">
+        <div><strong>Oyuncu:</strong> <span id="hud-player">-</span></div>
+        <div><strong>Tur:</strong> <span id="hud-round" class="highlight">1</span></div>
+        <div class="attempts-box">
+          <strong>Kalan Hak:</strong>
+          <span id="hud-balls" class="balls"></span>
+          <span id="hud-attempts">(10/10)</span>
+        </div>
+      </div>
+
+      <form id="guess-form" class="form-row guess-bar">
+        <input
+          type="text"
+          id="guess-input"
+          placeholder="4 basamaklı tahmininiz (Örn: 4829)"
+          maxlength="4"
+          inputmode="numeric"
+          autocomplete="off"
+        />
+        <button type="submit" id="btn-submit-guess" class="btn btn-primary">Tahmin Gönder</button>
+      </form>
+
+      <p id="game-error" class="error-text hidden"></p>
+      <div id="game-status-banner" class="status-banner hidden"></div>
+
+      <div class="two-columns">
+        <!-- Sol Sütun: Kendi Tahmin Geçmişimiz -->
+        <div class="column-panel">
+          <h3>Senin Tahmin Geçmişin</h3>
+          <div id="my-history-list" class="history-list"></div>
+        </div>
+
+        <!-- Sağ Sütun: Rakiplerden Anlık Bildirimler -->
+        <div class="column-panel">
+          <h3>Rakiplerin Canlı Durumu</h3>
+          <div id="rivals-status-bar" class="rivals-cards"></div>
+          <div id="rivals-history-list" class="history-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EKRAN: TUR SONU VE NİHAİ ŞAMPİYONLUK SKOR TABLOSU -->
+    <section id="screen-scoreboard" class="card hidden">
+      <h2 id="scoreboard-title">Tur Sonu Skor Tablosu</h2>
+
+      <div id="secret-reveal-box" class="secret-box">
+        Turun Gizli Sayısı: <strong id="secret-number-text">----</strong>
+      </div>
+
+      <div id="champion-banner" class="champion-box hidden"></div>
+
+      <div class="table-wrap">
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th>Sıra</th>
+              <th>Oyuncu</th>
+              <th>Durum</th>
+              <th>Tahmin</th>
+              <th>Tur Puanı</th>
+              <th>Toplam Puan</th>
+            </tr>
+          </thead>
+          <tbody id="scoreboard-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Tur sonu Host kontrolleri -->
+      <div id="round-host-controls" class="action-bar hidden">
+        <button id="btn-next-round" class="btn btn-success">Yeni Tur Başlat</button>
+        <button id="btn-end-game" class="btn btn-danger">Oyunu Bitir (Şampiyonu İlan Et)</button>
+      </div>
+
+      <div id="round-guest-wait" class="wait-box hidden">
+        <p id="round-wait-text">Oda yöneticisinin (Host) yeni turu başlatması veya oyunu bitirmesi bekleniyor...</p>
+      </div>
+
+      <div id="gameover-controls" class="action-bar hidden">
+        <button id="btn-restart-session" class="btn btn-primary">Ana Ekrana Dön</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>

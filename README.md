@@ -34,3 +34,13 @@ python3 resolver.py
 cd 03_smtp_pop3_imap_client
 python3 email_client.py
 ```
+
+### 4. [`04_websocket_mastermind_game/`](./04_websocket_mastermind_game) — Çok Oyunculu Mastermind (HTTP + WebSocket + Web Arayüzü)
+- İlk projedeki (`01_tcp_multiplayer_game`) ham TCP soket oyununun **Python HTTP Sunucusu (`Port 8000`) + Python WebSocket Sunucusu (`Port 8765`) + Tarayıcı JavaScript İstemcisi** mimarisine dönüştürülmüş sürümü
+- `HTTP GET` üzerinden sunulan karanlık temalı çift sütunlu web arayüzü (`index.html`, `style.css`, `client.js`) ve `WebSocket` (`ws://`) üzerinden gerçek zamanlı lobi, Host yönetimi, `+`/`-` geri bildirimi ve rakip `BROADCAST` yayını
+
+```bash
+cd 04_websocket_mastermind_game
+pip install websockets
+python3 server.py   # Tarayıcıdan http://localhost:8000 adresini açın
+```
